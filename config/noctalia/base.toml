@@ -10,7 +10,7 @@ background_opacity = 0.45
 capsule = true
 thickness = 24
 start = ["launcher", "screenshot", "wallpaper", "workspaces", "cpu", "ram", "temp"]
-center = ["clock", "meetings"]
+center = ["meetings", "clock"]
 
 [dock]
 enabled = true
@@ -80,18 +80,18 @@ dedupe_events = true # the same meeting on several accounts shows once
     use_event_reminders = true
     default_lead_minutes = 10
 
-# Next event in the bar: "Meeting X · in 20 min" (community plugin yuta/meeting-bar)
+# Next event in the bar, just left of the clock: "Meeting X · en 20 min".
+# Own plugin in config/noctalia/plugins/next-event (installed to ~/.local/share/noctalia/plugins).
 [plugins]
-enabled = ["yuta/meeting-bar"]
-
-[plugin_settings."yuta/meeting-bar"]
-fullscreen_reminders = false # use normal notifications only
-include_all_day = false
-title_length = 32
+enabled = ["dotfiles/next-event"]
 
 [widget.meetings]
-type = "yuta/meeting-bar:bar"
+type = "dotfiles/next-event:bar"
 
     # Left: calendar tab (click an event to open it in Google Calendar). Right: join the meeting.
     [widget.meetings.actions]
     left = "panel-toggle control-center calendar"
+
+# The clock stays in the exact center; widgets around it do not push it
+[widget.clock]
+anchor = true

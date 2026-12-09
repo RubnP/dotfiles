@@ -182,6 +182,7 @@ install_links() {
 	done
 	link config/noctalia/base.toml "$CONFIG_HOME/noctalia/00-base.toml"
 	link "config/noctalia/hosts/$HOST.toml" "$CONFIG_HOME/noctalia/10-host.toml"
+	link config/noctalia/plugins/next-event "${XDG_DATA_HOME:-$HOME/.local/share}/noctalia/plugins/next-event"
 
 	render config/qt6ct/qt6ct.conf.in "$CONFIG_HOME/qt6ct/qt6ct.conf"
 

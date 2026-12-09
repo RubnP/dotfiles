@@ -1,0 +1,19 @@
+id          = "dotfiles/next-event"
+name        = "Next Event"
+version     = "1.0.0"
+plugin_api  = 37
+author      = "dotfiles"
+license     = "MIT"
+icon        = "calendar-event"
+description = "Next calendar event with a countdown in the bar. Light on CPU with thousands of events."
+dependencies = ["xdg-open"]
+
+# Scans Noctalia's synced events every 30 s and publishes only the next one.
+[[service]]
+id    = "calendar"
+entry = "service.luau"
+
+# Shows "Title · in 20 min". Right click joins the meeting link.
+[[widget]]
+id    = "bar"
+entry = "widget.luau"
