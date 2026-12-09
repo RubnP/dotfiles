@@ -41,6 +41,7 @@ cliphist
 grim
 slurp
 libnotify
+gnome-keyring # Secret Service: Noctalia keeps calendar tokens here (SDDM unlocks it at login)
 dolphin
 ffmpegthumbs
 kio-extras

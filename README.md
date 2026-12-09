@@ -48,6 +48,21 @@ dotfiles noctalia-diff  # ajustes cambiados desde la GUI de Noctalia que aún no
 Lo que cambies desde la ventana de ajustes de Noctalia se guarda en `~/.local/state/noctalia/settings.toml`
 (fuera del repo). Si quieres conservarlo, cópialo a `config/noctalia/*.toml`.
 
+### Calendario
+
+La barra muestra el próximo evento ("Reunión · en 20 min") con el plugin de la comunidad
+[Meeting Bar](https://github.com/noctalia-dev/community-plugins/tree/main/meeting-bar), y Noctalia avisa antes de
+cada evento. En cada máquina nueva, una vez:
+
+```bash
+noctalia msg plugins enable yuta/meeting-bar
+```
+
+Después conecta cada cuenta de Google en Ajustes (`Super + Alt + Espacio`) → Calendario → Cuentas → Añadir cuenta →
+Google → Guardar y conectar. Las cuentas y sus tokens se quedan en la máquina (settings de Noctalia + gnome-keyring),
+no en el repo. Clic izquierdo en el widget: calendario (clic en un evento lo abre en Google Calendar). Clic derecho:
+entrar en la reunión.
+
 Lo específico de cada máquina que no debe ir al repo va en `~/.zshrc.local` y `~/.zprofile.local`.
 Los fondos van en `~/Pictures/Wallpapers` (no se guardan en el repo). Los fondos extra anchos (proporción
 2.4:1 o más, p. ej. 3840x1080) se extienden solos por todas las pantallas cuando hay más de una; los normales se
