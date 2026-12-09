@@ -139,7 +139,9 @@ install_packages() {
 	done
 	pkgs=("${filtered[@]}")
 
-	run sudo pacman -Syu --needed --noconfirm "${pkgs[@]}"
+	# An old ISO ships an old keyring: refresh it first or signatures fail
+	run sudo pacman -Sy --needed --noconfirm archlinux-keyring
+	run sudo pacman -Su --needed --noconfirm "${pkgs[@]}"
 
 	step "AUR packages"
 	local aur
