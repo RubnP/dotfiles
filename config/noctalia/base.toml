@@ -14,6 +14,7 @@ start = ["launcher", "screenshot", "wallpaper", "workspaces", "cpu", "ram", "tem
 [dock]
 enabled = true
 auto_hide = true
+reserve_space = false # windows use the space while the dock is hidden
 active_monitor_only = true
 launcher_position = "start"
 show_dots = true
