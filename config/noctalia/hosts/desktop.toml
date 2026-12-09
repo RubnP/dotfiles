@@ -1,0 +1,4 @@
+# Desktop overrides. The dock only lives on the main monitor (BenQ on HDMI-A-2).
+
+[dock]
+monitors = ["HDMI-A-2"]

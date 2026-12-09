@@ -1,0 +1,13 @@
+# Files generated at runtime inside linked directories
+config/hypr/noctalia.lua
+config/hypr/noctalia.conf
+config/kitty/current-theme.conf
+config/kitty/themes/
+
+# Never commit secrets or machine-local overrides
+*.local
+.env
+*.pem
+*.key
+id_*
+config/kitty/kitty.conf.bak

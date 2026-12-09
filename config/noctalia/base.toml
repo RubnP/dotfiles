@@ -1,0 +1,61 @@
+# Noctalia v5 — shared config for every machine.
+# Noctalia merges every *.toml in ~/.config/noctalia/ alphabetically:
+#   00-base.toml -> this file
+#   10-host.toml -> hosts/<host>.toml
+# Changes made from the settings GUI go to ~/.local/state/noctalia/settings.toml
+# and win over these files. `dotfiles noctalia-diff` shows them so you can copy them here.
+
+[bar.default]
+background_opacity = 0.45
+capsule = true
+thickness = 24
+start = ["launcher", "screenshot", "wallpaper", "workspaces", "cpu", "ram", "temp"]
+
+[dock]
+enabled = true
+auto_hide = true
+active_monitor_only = true
+launcher_position = "start"
+show_dots = true
+pinned = [
+    "firefox",
+    "Steam",
+    "discord",
+    "org.strawberrymusicplayer.strawberry",
+    "silo-overleaf",
+    "unityhub",
+    "blender",
+    "org.kde.dolphin",
+    "com.stremio.Stremio",
+]
+
+[location]
+auto_locate = true
+
+[nightlight]
+enabled = true
+temperature_night = 2200
+
+[shell]
+app_icon_color = "on_error"
+settings_show_advanced = true
+
+    [shell.panel]
+    transparency_mode = "glass"
+
+    [shell.screen_corners]
+    enabled = true
+    size = 26
+
+# Colors come from the wallpaper and are pushed to other apps through templates
+[theme]
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "vibrant"
+
+    [theme.templates]
+    enable_builtin_templates = true
+    builtin_ids = ["hyprland", "kitty", "gtk3", "gtk4", "qt", "btop"]
+
+[widget.control-center]
+glyph = "no-derivatives"

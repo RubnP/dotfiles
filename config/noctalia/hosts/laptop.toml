@@ -1,0 +1,16 @@
+# Laptop overrides: lock, turn the screen off and suspend when idle.
+
+[idle.behavior.lock]
+enabled = true
+timeout = 300
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 330
+
+[idle.behavior.lock-and-suspend]
+enabled = true
+timeout = 900
+
+[battery]
+warning_threshold = 15

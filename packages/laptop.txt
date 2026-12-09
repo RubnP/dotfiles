@@ -1,0 +1,2 @@
+# Extra packages for the laptop.
+sof-firmware

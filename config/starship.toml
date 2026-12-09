@@ -1,0 +1,122 @@
+# Starship — powerline prompt using ANSI color names only,
+# so it follows the terminal palette that Noctalia generates from the wallpaper.
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+
+format = """
+[](purple)\
+$os\
+$username\
+[](bg:blue fg:purple)\
+$directory\
+[](fg:blue bg:cyan)\
+$git_branch\
+$git_status\
+[](fg:cyan bg:green)\
+$c$rust$golang$nodejs$python$java$julia$lua\
+[](fg:green bg:bright-black)\
+$cmd_duration\
+$time\
+[ ](fg:bright-black)\
+$line_break$character"""
+
+[os]
+disabled = false
+style = "bg:purple fg:black"
+
+[os.symbols]
+Arch = "󰣇"
+Ubuntu = "󰕈"
+Debian = "󰣚"
+Fedora = "󰣛"
+Linux = "󰌽"
+Macos = "󰀵"
+Windows = "󰍲"
+
+[username]
+show_always = true
+style_user = "bg:purple fg:black"
+style_root = "bg:purple fg:red"
+format = "[ $user ]($style)"
+
+[directory]
+style = "bg:blue fg:black"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"repos" = " "
+
+[git_branch]
+symbol = ""
+style = "bg:cyan fg:black"
+format = "[ $symbol $branch ]($style)"
+
+[git_status]
+style = "bg:cyan fg:black"
+format = "[($all_status$ahead_behind )]($style)"
+
+[c]
+symbol = ""
+style = "bg:green fg:black"
+format = "[ $symbol($version) ]($style)"
+
+[rust]
+symbol = ""
+style = "bg:green fg:black"
+format = "[ $symbol ($version) ]($style)"
+
+[golang]
+symbol = ""
+style = "bg:green fg:black"
+format = "[ $symbol ($version) ]($style)"
+
+[nodejs]
+symbol = ""
+style = "bg:green fg:black"
+format = "[ $symbol ($version) ]($style)"
+
+[python]
+symbol = ""
+style = "bg:green fg:black"
+format = "[ $symbol ($version)( $virtualenv) ]($style)"
+
+[java]
+symbol = ""
+style = "bg:green fg:black"
+format = "[ $symbol ($version) ]($style)"
+
+[julia]
+symbol = ""
+style = "bg:green fg:black"
+format = "[ $symbol ($version) ]($style)"
+
+[lua]
+symbol = ""
+style = "bg:green fg:black"
+format = "[ $symbol ($version) ]($style)"
+
+[cmd_duration]
+min_time = 2000
+style = "bg:bright-black fg:white"
+format = "[ 󱦟 $duration ]($style)"
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:bright-black fg:white"
+format = "[  $time ]($style)"
+
+[line_break]
+disabled = false
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"

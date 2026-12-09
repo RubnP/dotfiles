@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Small helper around the dotfiles repo.
+#
+#   dotfiles status          show links and pending git changes
+#   dotfiles apply           re-create links and reload Hyprland/Noctalia
+#   dotfiles update          git pull + apply
+#   dotfiles host [name]     show or set the host profile (desktop | laptop)
+#   dotfiles noctalia-diff   show settings changed from Noctalia's GUI (not in the repo yet)
+#   dotfiles edit            open the repo in $EDITOR
+
+set -euo pipefail
+
+DOTFILES="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles"
+
+case "${1:-status}" in
+	status)
+		echo "repo: $DOTFILES"
+		echo "host: $(cat "$STATE_DIR/host" 2>/dev/null || echo '(auto)')"
+		echo
+		for l in ~/.config/hypr ~/.config/kitty ~/.config/starship.toml ~/.config/noctalia/00-base.toml \
+			~/.config/noctalia/10-host.toml ~/.zshrc ~/.zprofile; do
+			if [[ -L "$l" ]]; then printf '  \e[32m✓\e[0m %s -> %s\n' "$l" "$(readlink "$l")"
+			else printf '  \e[31m✗\e[0m %s (not linked)\n' "$l"; fi
+		done
+		echo
+		git -C "$DOTFILES" status --short
+		;;
+	apply)
+		"$DOTFILES/install.sh" --links-only
+		;;
+	update)
+		git -C "$DOTFILES" pull --ff-only
+		"$DOTFILES/install.sh" --links-only
+		;;
+	host)
+		if [[ -n "${2:-}" ]]; then
+			"$DOTFILES/install.sh" --links-only --host "$2"
+		else
+			cat "$STATE_DIR/host" 2>/dev/null || echo "(auto)"
+		fi
+		;;
+	noctalia-diff)
+		f="${XDG_STATE_HOME:-$HOME/.local/state}/noctalia/settings.toml"
+		if [[ -s "$f" ]]; then
+			echo "# GUI overrides in $f"
+			echo "# Copy what you want to keep into config/noctalia/*.toml, then: dotfiles apply && rm the lines here"
+			echo
+			cat "$f"
+		else
+			echo "No GUI overrides."
+		fi
+		;;
+	edit)
+		"${EDITOR:-nvim}" "$DOTFILES"
+		;;
+	-h|--help|help)
+		sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+		;;
+	*)
+		echo "unknown command: $1 (try: dotfiles help)" >&2
+		exit 1
+		;;
+esac

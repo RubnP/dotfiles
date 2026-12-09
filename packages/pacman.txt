@@ -1,0 +1,68 @@
+# Official repo packages installed on every machine. One per line, # for comments.
+
+# Base
+base-devel
+git
+openssh
+man-db
+less
+neovim
+unzip
+7zip
+
+# Hyprland + portals
+hyprland
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xdg-user-dirs
+qt5-wayland
+qt6-wayland
+qt6ct
+sddm
+
+# Audio, network, bluetooth, power
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+pavucontrol
+playerctl
+brightnessctl
+networkmanager
+bluez
+bluez-utils
+power-profiles-daemon
+upower
+
+# Desktop utilities
+wl-clipboard
+cliphist
+grim
+slurp
+libnotify
+dolphin
+ffmpegthumbs
+kio-extras
+papirus-icon-theme
+btop
+
+# Fonts
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+
+# Terminal + shell
+kitty
+zsh
+zsh-completions
+zsh-autosuggestions
+zsh-syntax-highlighting
+starship
+zoxide
+fzf
+eza
+bat
+ripgrep
+fd
