@@ -122,9 +122,22 @@ install_packages() {
 	# GPU userspace drivers
 	local gpu
 	gpu="$(lspci -nn 2>/dev/null | grep -Ei 'vga|3d|display' || true)"
-	grep -qi 'amd\|ati' <<<"$gpu" && pkgs+=(mesa vulkan-radeon libva-mesa-driver)
+	grep -qi 'amd\|ati' <<<"$gpu" && pkgs+=(mesa vulkan-radeon)
 	grep -qi 'intel' <<<"$gpu" && pkgs+=(mesa vulkan-intel intel-media-driver)
 	grep -qi 'nvidia' <<<"$gpu" && warn "NVIDIA GPU detected: install the right nvidia driver yourself (see the Arch wiki)"
+
+	# --noconfirm answers "no" to replacing conflicting packages, which aborts the whole
+	# transaction. Skip packages whose conflicting counterpart is already installed.
+	local -A conflicts=([pipewire-jack]=jack2)
+	local p filtered=()
+	for p in "${pkgs[@]}"; do
+		if [[ -n "${conflicts[$p]:-}" ]] && pacman -Qq "${conflicts[$p]}" >/dev/null 2>&1; then
+			warn "skipping $p: ${conflicts[$p]} is installed (replace it by hand if you want $p)"
+			continue
+		fi
+		[[ " ${filtered[*]} " == *" $p "* ]] || filtered+=("$p")
+	done
+	pkgs=("${filtered[@]}")
 
 	run sudo pacman -Syu --needed --noconfirm "${pkgs[@]}"
 
