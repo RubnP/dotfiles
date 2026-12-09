@@ -19,7 +19,7 @@ launcher_position = "start"
 show_dots = true
 pinned = [
     "firefox",
-    "Steam",
+    "steam",
     "discord",
     "org.strawberrymusicplayer.strawberry",
     "silo-overleaf",
@@ -56,6 +56,10 @@ wallpaper_scheme = "vibrant"
     [theme.templates]
     enable_builtin_templates = true
     builtin_ids = ["hyprland", "kitty", "gtk3", "gtk4", "qt", "btop"]
+
+# Extra-wide wallpapers span every monitor (see bin/wallpaper-fit)
+[hooks]
+wallpaper_changed = ["$HOME/.local/bin/wallpaper-fit"]
 
 [widget.control-center]
 glyph = "no-derivatives"

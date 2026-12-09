@@ -49,7 +49,9 @@ Lo que cambies desde la ventana de ajustes de Noctalia se guarda en `~/.local/st
 (fuera del repo). Si quieres conservarlo, cópialo a `config/noctalia/*.toml`.
 
 Lo específico de cada máquina que no debe ir al repo va en `~/.zshrc.local` y `~/.zprofile.local`.
-Los fondos van en `~/Pictures/Wallpapers` (no se guardan en el repo).
+Los fondos van en `~/Pictures/Wallpapers` (no se guardan en el repo). Los fondos extra anchos (proporción
+2.4:1 o más, p. ej. 3840x1080) se extienden solos por todas las pantallas cuando hay más de una; los normales se
+recortan en cada pantalla. Lo decide `bin/wallpaper-fit`, que Noctalia ejecuta en cada cambio de fondo.
 
 ## Estructura
 

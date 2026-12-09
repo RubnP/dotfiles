@@ -46,6 +46,7 @@ ffmpegthumbs
 kio-extras
 papirus-icon-theme
 btop
+imagemagick
 
 # Fonts
 ttf-jetbrains-mono-nerd

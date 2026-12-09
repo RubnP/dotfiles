@@ -171,6 +171,7 @@ install_links() {
 	link home/.zshrc "$HOME/.zshrc"
 	link home/.zprofile "$HOME/.zprofile"
 	link bin/dotfiles "$HOME/.local/bin/dotfiles"
+	link bin/wallpaper-fit "$HOME/.local/bin/wallpaper-fit"
 
 	# Noctalia reads every *.toml in its config dir, so link files, not the dir.
 	if [[ -L "$CONFIG_HOME/noctalia" ]]; then backup "$CONFIG_HOME/noctalia"; fi

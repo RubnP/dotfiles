@@ -1,4 +1,9 @@
-# Desktop overrides. The dock only lives on the main monitor (BenQ on HDMI-A-2).
+# Desktop overrides.
 
+# Dock only on the main monitor (BenQ). Off everywhere else.
 [dock]
-monitors = ["HDMI-A-2"]
+enabled = false
+
+    [dock.monitor.main]
+    match = "BNQ BenQ GL2580"
+    enabled = true
